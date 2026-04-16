@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sri Hari Industrial and Port Solutions</title>
+    <link rel="icon" href="{{ url_for('static', filename='assets/images/logo.png') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/successmeter.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+
+    <style>
+        /* --- Hero Section Redesign --- */
+#hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--primary-navy);
+}
+
+.video-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#background-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.5;
+}
+
+#hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    max-width: 800px;
+}
+
+#hero-content h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    color: var(--white-pearl);
+    margin-bottom: 1rem;
+    letter-spacing: -1px;
+    line-height: 1.1;
+}
+
+#hero-content p {
+    font-size: 1.25rem;
+    color: var(--sea-foam);
+    margin-bottom: 2rem;
+}
+
+/* Waves Styling */
+.waves-container {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 15vh;
+    min-height: 100px;
+    max-height: 150px;
+    z-index: 5;
+}
+
+.waves {
+    position: relative;
+    width: 100%;
+    height: 15vh;
+    margin-bottom: -7px;
+    min-height: 100px;
+    max-height: 150px;
+}
+
+.parallax>use {
+    animation: move-forever 25s cubic-bezier(.55, .5, .45, .5) infinite;
+}
+
+.parallax>use:nth-child(1) {
+    animation-delay: -2s;
+    animation-duration: 7s;
+}
+
+.parallax>use:nth-child(2) {
+    animation-delay: -3s;
+    animation-duration: 10s;
+}
+
+.parallax>use:nth-child(3) {
+    animation-delay: -4s;
+    animation-duration: 13s;
+}
+
+.parallax>use:nth-child(4) {
+    animation-delay: -5s;
+    animation-duration: 20s;
+}
+
+@keyframes move-forever {
+    0% {
+        transform: translate3d(-90px, 0, 0);
+    }
+
+    100% {
+        transform: translate3d(85px, 0, 0);
+    }
+}
+
+/* Content Sections */
+#HomeContent {
+    padding: 100px 0;
+    background: var(--background-light);
+}
+
+.content-card {
+    padding: 4rem;
+    text-align: center;
+}
+
+.content-card h2 {
+    color: var(--accent-color);
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Dashboard Grid */
+#Dashboard {
+    padding: 100px 0;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+}
+
+.dashimage img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
+
+.dashcontent {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.dashcontent>div {
+    padding: 1.5rem;
+    transition: var(--transition-smooth);
+}
+
+.dashcontent h3 {
+    color: var(--accent-color);
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+/* Footer Extras */
+.footer-brand h4 {
+    font-size: 1.5rem;
+    color: var(--white-pearl);
+}
+
+.copyright {
+    margin-top: 3rem;
+    font-size: 0.8rem;
+    opacity: 0.6;
+}
+
+.download-btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background-color: #00509e;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: 0.3s ease;
+    margin-left: 50pt;
+    margin-bottom: 50pt;
+}
+
+.download-btn:hover {
+    background-color: #ffc300;
+    color: black;
+    transform: translateY(-2px);
+}
+
+.OurBrochures{
+    color:var(--accent-color);
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.Dashbutton {
+    display: inline-block;
+    padding: 12px 25px;
+    background-color: #00509e;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: 0.3s ease;
+    margin-left: 50pt;
+    margin-bottom: 50pt;
+}
+
+.Dashbutton:hover {
+    background-color: #ffc300;
+    color: black;
+    transform: translateY(-2px);
+}
+
+.OurDashboards{
+    color:var(--accent-color);
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+/* Mobile */
+@media (max-width: 860px) {
+    #hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashcontent {
+        grid-template-columns: 1fr;
+    }
+
+    .content-card {
+        padding: 2rem;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+    <header id="header">
+        <div class="container header-container">
+            <a href="/" class="logo">
+            <img src="{{ url_for('static', filename='assets/images/logo.png') }}" alt="Sri Hari Logo">
+                <span>SRI HARI</span>
+            </a>
+
+            <button id="menu-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav id="navbar">
+                <div class="nav-header">
+                    <a href="/" class="logo nav-logo">
+                        <img src="{{ url_for('static', filename='assets/images/logo.png') }}" alt="Sri Hari Logo">
+                        <span>SRI HARI</span>
+                    </a>
+                    <button id="menu-close" aria-label="Close navigation">
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/pages/about-Us">About Us</a></li>
+                    <li><a href="/pages/services">Services</a></li>
+                    <li><a href="/pages/projects">Projects</a></li>
+                    <li><a href="/pages/achievements">Achievements</a></li>
+                    <li><a href="/pages/infrastructure">Infrastructure</a></li>
+                    <li><a href="/pages/dealership">Dealership</a></li>
+                    <li><a href="/pages/contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="video-background">
+            <video id="background-video" muted loop autoplay preload="auto" poster="/static/assets/images/final-dashboard.jpeg">
+                <source src="/static/assets/videos/ship-animation.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        <div id="hero-content">
+            <h1 class="reveal">Powering Global Logistics</h1>
+            <p class="reveal">Sustainable, Innovative, and High-End Port Solutions</p>
+            <div class="hero-actions reveal">
+                <a href="/pages/services" class="cta-button">Our Solutions</a>
+            </div>
+        </div>
+
+        <!-- Animated Waves SVG -->
+        <div class="waves-container">
+            <svg class="waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
+                <defs>
+                    <path id="gentle-wave"
+                        d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
+                </defs>
+                <g class="parallax">
+                    <use xlink:href="#gentle-wave" x="48" y="0" fill="rgba(10, 38, 71, 0.7)" />
+                    <use xlink:href="#gentle-wave" x="48" y="3" fill="rgba(20, 66, 114, 0.5)" />
+                    <use xlink:href="#gentle-wave" x="48" y="5" fill="rgba(32, 82, 149, 0.3)" />
+                    <use xlink:href="#gentle-wave" x="48" y="7" fill="var(--background-light)" />
+                </g>
+            </svg>
+        </div>
+    </section>
+
+    <section id="HomeContent" class="reveal">
+        <div class="container glass-effect content-card">
+            <h2>Welcome to Sri Hari Industrial and Port Solutions</h2>
+            <p class="lead">
+                Sri Hari Industrial and Port Solutions is an international brand owner of material lifting and handling
+                solutions, integrating independent R&amp;D, design, sales and after-sales services.
+            </p>
+            <p>
+                We offer high-end customized equipment including portal cranes, gantry cranes, marine and ship cranes,
+                mobile harbor cranes (MHC), and intelligent port automation systems.
+            </p>
+        </div>
+    </section>
+
+    
+    <div class="Brochures">
+        <h2 class="OurBrochures">Our Brochures</h2>
+        <div class="btn-group">
+            <a href="/static/assets/Documents/Sri Hari Industrial and port solution brochure.pdf" download class="download-btn">
+                Sri Hari Industrial and port solution brochure
+            </a>
+        </div>
+    </div>
+
+    <div class="Dashboards">
+        <h2 class="OurDashboards">Our Dashboards</h2>
+        <div class="btn-group">
+            <a href="/executive" class="Dashbutton">Executive Dashboard</a>
+            <a href="/workforce" class="Dashbutton">Skilled Workforce Dashboard</a>
+            <a href="/operations" class="Dashbutton">Operational Dashboard</a>
+            <a href="/customer" class="Dashbutton">Customer Dashboard</a>
+        </div>
+    </div>
+
+    <footer id="footer" style="color:antiquewhite">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-brand">
+                    <a href="/" class="logo">SRI HARI</a>
+                    <p>Innovative material handling and port solutions for the global market.</p>
+                </div>
+                <div class="footer-contact" style="background: var(--light-text-color); padding: 1rem; border-radius: 5px; box-shadow: 0 4px 8px rgba(255, 255, 255, 0.94);">
+                    <h4>Contact Us</h4>
+                    <p>Email: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="84f7edf2e5e3ebf2edeae0e5f7e5e9fde9f1f6f1e3e1f7e5eac4e3e9e5ede8aae7ebe9">[email&#160;protected]</a></p>
+                    <p>Phone: +91 8248895060</p>
+                </div>
+                <div class="social-links footer-social">
+                    <a href="tel:+918248895060" class="social phone">
+                        <span class="icon">📞</span> Call
+                    </a>
+                    <a href="https://wa.me/919361138743" class="social whatsapp">
+                        <span class="icon">💬</span> Whatsapp
+                    </a>
+                    <a href="/cdn-cgi/l/email-protection#582b312e393f372e31363c392b393521352d2a2d3f3d2b3936183f35393134763b3735" class="social mail">
+                        <span class="icon">✉️</span> Mail
+                    </a>
+                </div>
+            </div>
+            <p class="copyright">
+                &copy; 2026 Sri Hari Industrial and Port Solutions. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="{{ url_for('static', filename='js/maritime-animations.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/successmeter.js') }}"></script>
+    <script>
+        // Reveal on scroll
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+        reveals.forEach(el => observer.observe(el));
+
+        // Mobile menu toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById("menu-toggle");
+            const menuClose = document.getElementById("menu-close");
+            const navbar = document.getElementById("navbar");
+
+            function openMenu() {
+                navbar.classList.add("active");
+                menuToggle.classList.add("active");
+                document.body.style.overflow = "hidden";
+            }
+            function closeMenu() {
+                navbar.classList.remove("active");
+                menuToggle.classList.remove("active");
+                document.body.style.overflow = "";
+            }
+
+            if (menuToggle) menuToggle.addEventListener("click", openMenu);
+            if (menuClose) menuClose.addEventListener("click", closeMenu);
+
+            document.querySelectorAll("#navbar ul a").forEach(link => {
+                link.addEventListener("click", closeMenu);
+            });
+        });
+    </script>
+</body>
+</html>

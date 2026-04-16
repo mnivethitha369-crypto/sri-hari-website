@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Customer Dashboard – Sri Hari</title>
+    <link rel="icon" href="/static/assets/images/logo.jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <style>
+        /* ============ RESET & ROOT ============ */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg:      #f0f2f8;
+            --card:    #ffffff;
+            --navy:    #0A2647;
+            --teal:    #17a98e;
+            --blue:    #3b82f6;
+            --gold:    #f59e0b;
+            --red:     #ef4444;
+            --green:   #22c55e;
+            --muted:   #6b7280;
+            --border:  #e5e7eb;
+            --text:    #111827;
+            --shadow:  0 2px 14px rgba(0,0,0,0.07);
+            --radius:  14px;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* ============ TOPBAR ============ */
+        .topbar {
+            background: var(--navy);
+            height: 56px;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+        }
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+        .topbar-left img {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 2px solid #D4AF37;
+        }
+        .topbar-left .brand {
+            color: #fff;
+            font-weight: 800;
+            font-size: 0.9rem;
+            letter-spacing: 1.5px;
+        }
+        .topbar-center {
+            color: #D4AF37;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+        .back-btn {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #fff;
+            padding: 0.35rem 0.9rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .back-btn:hover {
+            background: #D4AF37;
+            color: var(--navy);
+            border-color: #D4AF37;
+        }
+
+        /* ============ NAV ============ */
+        .dash-nav {
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            padding: 0 2rem;
+            display: flex;
+            overflow-x: auto;
+        }
+        .dash-nav a {
+            display: inline-block;
+            padding: 0.7rem 1.1rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--muted);
+            text-decoration: none;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+        .dash-nav a:hover { color: var(--text); }
+        .dash-nav a.active {
+            color: var(--navy);
+            border-bottom-color: var(--teal);
+        }
+
+        /* ============ MAIN WRAPPER ============ */
+        .dash-main {
+            max-width: 1380px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        /* ============ PAGE HEADER ============ */
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.25rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .page-header h1 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--navy);
+        }
+        .page-header h1 span {
+            color: var(--muted);
+            font-weight: 400;
+            font-size: 1rem;
+        }
+        .live-pill {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.75rem;
+            color: var(--green);
+            font-weight: 600;
+            background: #dcfce7;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+        }
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            background: var(--green);
+            border-radius: 50%;
+            display: inline-block;
+            animation: blink 1.4s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50%       { opacity: 0.2; }
+        }
+
+        /* ============ BADGES ============ */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.2rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.18rem 0.55rem;
+            border-radius: 50px;
+        }
+        .badge-green  { background: #dcfce7; color: #16a34a; }
+        .badge-red    { background: #fee2e2; color: #dc2626; }
+        .badge-blue   { background: #dbeafe; color: #2563eb; }
+        .badge-gold   { background: #fef3c7; color: #b45309; }
+
+        /* ============ KPI CARDS ============ */
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+        .kpi-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 1.2rem 1.4rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--accent, #e5e7eb);
+        }
+        .kpi-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.6rem;
+        }
+        .kpi-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        .kpi-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            margin-bottom: 0.25rem;
+        }
+        .kpi-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text);
+            line-height: 1.1;
+            margin-bottom: 0.2rem;
+        }
+        .kpi-sub {
+            font-size: 0.7rem;
+            color: var(--muted);
+        }
+        .spark-wrap {
+            height: 36px;
+            margin-top: 0.7rem;
+        }
+
+        /* ============ CHART CARDS ============ */
+        .chart-row {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+        .chart-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 1.3rem 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+        .cc-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+        .cc-title {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .cc-tag {
+            font-size: 0.68rem;
+            background: #f3f4f6;
+            color: var(--muted);
+            padding: 0.2rem 0.6rem;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+        .chart-h200 { height: 200px; position: relative; }
+        .chart-h170 { height: 170px; position: relative; }
+
+        /* ============ BOTTOM GRID ============ */
+        .bottom-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* ============ DETAIL ROWS ============ */
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.65rem 0;
+            border-bottom: 1px solid #f3f4f6;
+            font-size: 0.83rem;
+        }
+        .detail-row:last-child { border-bottom: none; }
+        .dr-label { color: var(--muted); }
+        .dr-val   { font-weight: 700; color: var(--text); }
+
+        /* ============ PROGRESS BARS ============ */
+        .prog { margin-bottom: 1rem; }
+        .prog:last-child { margin-bottom: 0; }
+        .prog-head {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            margin-bottom: 0.35rem;
+        }
+        .prog-lbl { font-weight: 600; color: var(--text); }
+        .prog-pct { color: var(--muted); font-weight: 600; }
+        .prog-bg {
+            background: #f3f4f6;
+            border-radius: 50px;
+            height: 8px;
+            overflow: hidden;
+        }
+        .prog-fill {
+            height: 100%;
+            border-radius: 50px;
+            transition: width 1.2s ease;
+        }
+        .fill-teal  { background: linear-gradient(90deg, #17a98e, #5eead4); }
+        .fill-blue  { background: linear-gradient(90deg, #3b82f6, #93c5fd); }
+        .fill-gold  { background: linear-gradient(90deg, #f59e0b, #fcd34d); }
+        .fill-green { background: linear-gradient(90deg, #22c55e, #86efac); }
+        .fill-red   { background: linear-gradient(90deg, #ef4444, #fca5a5); }
+
+        /* ============ TICKET BARS ============ */
+        .ticket-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid #f3f4f6;
+            font-size: 0.8rem;
+        }
+        .ticket-row:last-child { border-bottom: none; }
+        .t-name {
+            width: 100px;
+            font-weight: 600;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .t-bar-bg {
+            flex: 1;
+            background: #f3f4f6;
+            border-radius: 50px;
+            height: 8px;
+            overflow: hidden;
+        }
+        .t-bar-fill { height: 100%; border-radius: 50px; }
+        .t-count { width: 40px; text-align: right; font-weight: 700; color: var(--muted); font-size: 0.75rem; }
+
+        /* ============ DONUT WRAPPER ============ */
+        .donut-wrap {
+            position: relative;
+            height: 175px;
+        }
+        .donut-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            pointer-events: none;
+        }
+        .dc-val { font-size: 1.4rem; font-weight: 800; color: var(--text); line-height: 1; }
+        .dc-lbl { font-size: 0.65rem; color: var(--muted); font-weight: 600; margin-top: 0.2rem; }
+
+        /* ============ STAR RATING ============ */
+        .stars { color: #f59e0b; font-size: 1rem; letter-spacing: 2px; }
+
+        /* ============ FOOTER ============ */
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.73rem;
+            color: var(--muted);
+            border-top: 1px solid var(--border);
+            margin-top: 1.5rem;
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 960px) {
+            .kpi-row    { grid-template-columns: 1fr 1fr; }
+            .chart-row  { grid-template-columns: 1fr; }
+            .bottom-row { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 500px) {
+            .kpi-row   { grid-template-columns: 1fr; }
+            .kpi-value { font-size: 1.4rem; }
+            .topbar-center { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== TOPBAR ===== -->
+<div class="topbar">
+    <div class="topbar-left">
+        <img src="/static/assets/images/logo.jpeg" alt="Sri Hari Logo">
+        <span class="brand">SRI HARI</span>
+    </div>
+    <span class="topbar-center">Customer Dashboard</span>
+    <a href="/" class="back-btn">← Home</a>
+</div>
+
+<!-- ===== NAV ===== -->
+<div class="dash-nav">
+    <a href="/executive">📊 Executive</a>
+    <a href="/workforce">👷 Workforce</a>
+    <a href="/operations">⚙️ Operations</a>
+    <a href="/customer" class="active">🤝 Customer</a>
+</div>
+
+<!-- ===== MAIN ===== -->
+<div class="dash-main">
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>Customer Dashboard <span>— Experience Analytics</span></h1>
+        <div class="live-pill">
+            <span class="live-dot"></span> Live MySQL
+        </div>
+    </div>
+
+    <!-- ===== KPI CARDS ===== -->
+    <div class="kpi-row">
+
+        <!-- CSAT -->
+        <div class="kpi-card" style="--accent: #17a98e;">
+            <div class="kpi-top">
+                <div class="kpi-icon" style="background:#d1fae5;">⭐</div>
+                <span class="badge badge-green">▲ Good</span>
+            </div>
+            <div class="kpi-label">CSAT Score</div>
+            <div class="kpi-value">{{ csat }}%</div>
+            <div class="kpi-sub">Customer Satisfaction Index</div>
+            <div class="spark-wrap"><canvas id="spark-csat"></canvas></div>
+        </div>
+
+        <!-- RESPONSE TIME -->
+        <div class="kpi-card" style="--accent: #3b82f6;">
+            <div class="kpi-top">
+                <div class="kpi-icon" style="background:#dbeafe;">⏱️</div>
+                {% if response | int <= 4 %}
+                    <span class="badge badge-green">✔ Fast</span>
+                {% elif response | int <= 8 %}
+                    <span class="badge badge-gold">⚠ Average</span>
+                {% else %}
+                    <span class="badge badge-red">✘ Slow</span>
+                {% endif %}
+            </div>
+            <div class="kpi-label">Avg Response Time</div>
+            <div class="kpi-value">{{ response }} hrs</div>
+            <div class="kpi-sub">Hours to First Response</div>
+            <div class="spark-wrap"><canvas id="spark-response"></canvas></div>
+        </div>
+
+        <!-- SUPPORT COST -->
+        <div class="kpi-card" style="--accent: #f59e0b;">
+            <div class="kpi-top">
+                <div class="kpi-icon" style="background:#fef3c7;">💰</div>
+                <span class="badge badge-gold">Cost Track</span>
+            </div>
+            <div class="kpi-label">Support Cost</div>
+            <div class="kpi-value">₹ {{ support_cost }}</div>
+            <div class="kpi-sub">Lakhs — Current Period</div>
+            <div class="spark-wrap"><canvas id="spark-cost"></canvas></div>
+        </div>
+
+        <!-- CUSTOMER RETENTION -->
+        <div class="kpi-card" style="--accent: #22c55e;">
+            <div class="kpi-top">
+                <div class="kpi-icon" style="background:#dcfce7;">🔄</div>
+                {% if csat | int >= 80 %}
+                    <span class="badge badge-green">▲ High</span>
+                {% elif csat | int >= 60 %}
+                    <span class="badge badge-gold">⚠ Medium</span>
+                {% else %}
+                    <span class="badge badge-red">✘ Low</span>
+                {% endif %}
+            </div>
+            <div class="kpi-label">Customer Retention</div>
+            <div class="kpi-value">{{ [csat | int, 100] | min }}%</div>
+            <div class="kpi-sub">Derived from CSAT Index</div>
+            <div class="spark-wrap"><canvas id="spark-retention"></canvas></div>
+        </div>
+
+    </div>
+
+    <!-- ===== CHART ROW ===== -->
+    <div class="chart-row">
+
+        <!-- Ticket Volume Bar Chart -->
+        <div class="chart-card">
+            <div class="cc-header">
+                <span class="cc-title">Support Cases — Monthly Trend</span>
+                <span class="badge badge-blue">Last 10 Months</span>
+            </div>
+            <div class="chart-h200"><canvas id="ticketTrendChart"></canvas></div>
+        </div>
+
+        <!-- Support Cost Donut -->
+        <div class="chart-card">
+            <div class="cc-header">
+                <span class="cc-title">Support Cost Breakdown</span>
+                <span class="cc-tag">By Category</span>
+            </div>
+            <div class="donut-wrap">
+                <canvas id="costDonut"></canvas>
+                <div class="donut-center">
+                    <div class="dc-val">₹{{ support_cost }}</div>
+                    <div class="dc-lbl">Total Support</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== BOTTOM ROW ===== -->
+    <div class="bottom-row">
+
+        <!-- Summary Card -->
+        <div class="chart-card">
+            <div class="cc-header">
+                <span class="cc-title">Customer Summary</span>
+                <span class="cc-tag">Live Data</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="dr-label">CSAT Score</span>
+                <span class="dr-val">
+                    <span class="stars">
+                        {% set stars = (csat | int) // 20 %}
+                        {% for i in range(stars) %}★{% endfor %}{% for i in range(5 - stars) %}☆{% endfor %}
+                    </span>
+                    &nbsp;{{ csat }} / 100
+                </span>
+            </div>
+
+            <div class="detail-row">
+                <span class="dr-label">Avg Response Time</span>
+                <span class="dr-val">{{ response }} hrs</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="dr-label">Support Cost</span>
+                <span class="dr-val">₹ {{ support_cost }} L</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="dr-label">Customer Retention</span>
+                <span class="dr-val">
+                    {% if csat | int >= 80 %}
+                        <span class="badge badge-green">{{ [csat | int, 100] | min }}% — High</span>
+                    {% elif csat | int >= 60 %}
+                        <span class="badge badge-gold">{{ [csat | int, 100] | min }}% — Medium</span>
+                    {% else %}
+                        <span class="badge badge-red">{{ [csat | int, 100] | min }}% — Low</span>
+                    {% endif %}
+                </span>
+            </div>
+
+            <div class="detail-row">
+                <span class="dr-label">Ticket Categories</span>
+                <span class="dr-val">Product / Shipping / Billing</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="dr-label">Data Source</span>
+                <span class="dr-val" style="color: var(--green);">
+                    <span class="live-dot" style="margin-right:4px;"></span>Live MySQL
+                </span>
+            </div>
+        </div>
+
+        <!-- KPI Progress Card -->
+        <div class="chart-card">
+            <div class="cc-header">
+                <span class="cc-title">KPI Performance vs Targets</span>
+                <span class="cc-tag">vs Goals</span>
+            </div>
+
+            <!-- CSAT progress — cap at 100 -->
+            {% set csat_pct = [csat | int, 100] | min %}
+            <div class="prog">
+                <div class="prog-head">
+                    <span class="prog-lbl">CSAT Score (100 goal)</span>
+                    <span class="prog-pct">{{ csat_pct }}%</span>
+                </div>
+                <div class="prog-bg">
+                    <div class="prog-fill fill-teal" style="width: {{ csat_pct }}%;"></div>
+                </div>
+            </div>
+
+            <!-- Response time progress — 100% if <= 4h, reduce by 10% per extra hour -->
+            {% if response | int <= 4 %}
+                {% set resp_pct = 100 %}
+            {% else %}
+                {% set resp_pct = [100 - ((response | int - 4) * 10), 0] | max %}
+            {% endif %}
+            <div class="prog">
+                <div class="prog-head">
+                    <span class="prog-lbl">Response Time (≤ 4h target)</span>
+                    <span class="prog-pct">{{ resp_pct }}%</span>
+                </div>
+                <div class="prog-bg">
+                    <div class="prog-fill fill-blue" style="width: {{ resp_pct }}%;"></div>
+                </div>
+            </div>
+
+            <!-- Customer Retention (mirrors CSAT) -->
+            {% set retention = [csat | int, 100] | min %}
+            <div class="prog">
+                <div class="prog-head">
+                    <span class="prog-lbl">Customer Retention Score</span>
+                    <span class="prog-pct">{{ retention }}%</span>
+                </div>
+                <div class="prog-bg">
+                    <div class="prog-fill fill-green" style="width: {{ retention }}%;"></div>
+                </div>
+            </div>
+
+            <!-- Support cost efficiency (fixed illustrative bar) -->
+            <div class="prog">
+                <div class="prog-head">
+                    <span class="prog-lbl">Support Cost Efficiency</span>
+                    <span class="prog-pct">78%</span>
+                </div>
+                <div class="prog-bg">
+                    <div class="prog-fill fill-red" style="width: 78%;"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    &copy; 2026 Sri Hari Industrial and Port Solutions &nbsp;|&nbsp;
+    Customer Dashboard &nbsp;|&nbsp; Data served live from MySQL
+</footer>
+
+<!-- ===== CHARTS JS ===== -->
+<script>
+    // ---- Sparkline helper ----
+    function makeSpark(id, color, data) {
+        const ctx = document.getElementById(id);
+        if (!ctx) return;
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: data.map((_, i) => i),
+                datasets: [{
+                    data: data,
+                    borderColor: color,
+                    borderWidth: 2,
+                    pointRadius: 0,
+                    fill: true,
+                    backgroundColor: color + '28',
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false }, tooltip: { enabled: false } },
+                scales:  { x: { display: false }, y: { display: false } }
+            }
+        });
+    }
+
+    // Pull Jinja values safely into JS
+    const csatVal        = {{ csat | int }};
+    const responseVal    = {{ response | int }};
+    const supportCostVal = parseFloat("{{ support_cost }}") || 0;
+    const retentionVal   = Math.min(csatVal, 100);
+
+    // Sparklines
+    makeSpark('spark-csat',      '#17a98e', [70, 74, 72, 78, 76, 80, 79, 82, csatVal, csatVal]);
+    makeSpark('spark-response',  '#3b82f6', [9, 8, 9.5, 7, 8, 6, 7.5, responseVal, responseVal, responseVal]);
+    makeSpark('spark-cost',      '#f59e0b', [3, 4, 3.5, 5, 4.5, supportCostVal, supportCostVal, supportCostVal, supportCostVal, supportCostVal]);
+    makeSpark('spark-retention', '#22c55e', [70, 72, 74, 75, 76, 78, 80, 82, retentionVal, retentionVal]);
+
+    // ---- Ticket Volume Bar Chart ----
+    new Chart(document.getElementById('ticketTrendChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan'],
+            datasets: [
+                {
+                    label: 'Support Cases',
+                    data: [35, 28, 40, 22, 32, 18, 25, 20, 28, Math.round(supportCostVal * 2)],
+                    backgroundColor: '#3b82f6bb',
+                    borderRadius: 5,
+                    borderSkipped: false
+                },
+                {
+                    label: 'Resolved',
+                    data: [30, 25, 35, 20, 29, 16, 22, 18, 24, Math.round(supportCostVal * 1.5)],
+                    backgroundColor: '#17a98ebb',
+                    borderRadius: 5,
+                    borderSkipped: false
+                },
+                {
+                    type: 'line',
+                    label: 'CSAT Trend',
+                    data: [75, 77, 74, 80, 79, 82, 81, 83, 82, csatVal],
+                    borderColor: '#f59e0b',
+                    backgroundColor: 'transparent',
+                    borderWidth: 2.5,
+                    pointRadius: 3,
+                    pointBackgroundColor: '#f59e0b',
+                    tension: 0.4,
+                    yAxisID: 'y2'
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'top',
+                    labels: { boxWidth: 10, font: { size: 10, family: 'Plus Jakarta Sans' } }
+                }
+            },
+            scales: {
+                x:  { grid: { display: false }, ticks: { font: { size: 10 } } },
+                y:  { grid: { color: '#f3f4f6' }, ticks: { font: { size: 10 } }, title: { display: true, text: 'Tickets', font: { size: 9 } } },
+                y2: { position: 'right', grid: { display: false }, ticks: { font: { size: 10 } }, title: { display: true, text: 'CSAT %', font: { size: 9 } } }
+            }
+        }
+    });
+
+    // ---- Support Cost Donut ----
+    new Chart(document.getElementById('costDonut'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Assistance', 'Resolution', 'Follow-up', 'Other'],
+            datasets: [{
+                data: [38, 28, 22, 12],
+                backgroundColor: ['#17a98e', '#3b82f6', '#f59e0b', '#ef4444'],
+                borderWidth: 0,
+                hoverOffset: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '68%',
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: { boxWidth: 10, font: { size: 10, family: 'Plus Jakarta Sans' }, padding: 12 }
+                },
+                tooltip: {
+                    callbacks: {
+                        label: ctx => ` ${ctx.label}: ${ctx.raw}%`
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

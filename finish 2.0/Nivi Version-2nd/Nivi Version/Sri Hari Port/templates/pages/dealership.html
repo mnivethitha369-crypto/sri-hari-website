@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dealership | Sri Hari Industrial and Port Solutions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dealership.css') }}">
+</head>
+
+<body>
+    <header id="header">
+        <div class="container header-container">
+            <a href="/" class="logo">
+                <img src="{{ url_for('static', filename='assets/images/logo.png') }}" alt="Sri Hari Logo">
+                <span>SRI HARI</span>
+            </a>
+            <button id="menu-toggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <nav id="navbar">
+                <div class="nav-header">
+                    <a href="/" class="logo">
+                        <img src="{{ url_for('static', filename='assets/images/logo.png') }}" alt="Sri Hari Logo">
+                        <span>SRI HARI</span>
+                    </a>
+                    <button id="menu-close" aria-label="Close navigation"><span></span><span></span></button>
+                </div>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/pages/about-Us">About Us</a></li>
+                    <li><a href="/pages/services">Services</a></li>
+                    <li><a href="/pages/projects">Projects</a></li>
+                    <li><a href="/pages/achievements">Achievements</a></li>
+                    <li><a href="/pages/infrastructure">Infrastructure</a></li>
+                    <li><a href="/pages/dealership">Dealership</a></li>
+                    <li><a href="/pages/contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="dealership" class="reveal" style="padding: 100px 0;">
+        <div class="container">
+            <h2 class="section-title"
+                style="color: var(--accent-color); font-size: 3rem; text-align: center; margin-bottom: 2rem;">Premium
+                Industrial & Marine Solutions</h2>
+            <p class="section-desc" style="text-align: center; max-width: 900px; margin: 0 auto 4rem; opacity: 0.8;">
+                Sri Hari Industrial and Port Solutions is an authorized dealership partner supplying certified marine
+                systems,
+                port-operational equipment, and safety components for active ports and terminals.
+            </p>
+
+            <div class="grid">
+                <div class="card glass-effect reveal" style="padding: 2.5rem;">
+                    <h3>Marine Fenders & Safety Systems</h3>
+                    <p>Authorized dealer of port-grade marine fender systems, bollards, mooring hooks, and berthing
+                        solutions.</p>
+                </div>
+
+                <div class="card glass-effect reveal" style="padding: 2.5rem; transition-delay: 0.1s;">
+                    <h3>Construction Materials</h3>
+                    <p>Supply of marine-grade waterproofing systems, protective coatings, and corrosion-control
+                        materials.</p>
+                </div>
+
+                <div class="card glass-effect reveal" style="padding: 2.5rem; transition-delay: 0.2s;">
+                    <h3>Port Equipment OEM Spares</h3>
+                    <p>Distributor of genuine OEM spare parts for port handling equipment and terminal machinery.</p>
+                </div>
+
+                <div class="card glass-effect reveal" style="padding: 2.5rem; transition-delay: 0.3s;">
+                    <h3>Lifting & Rigging Equipment</h3>
+                    <p>Authorized distribution of industrial conveyors and dock loading systems.</p>
+                </div>
+
+                <div class="card glass-effect reveal" style="padding: 2.5rem; transition-delay: 0.4s;">
+                    <h3>Cargo Handling Systems</h3>
+                    <p>Supply of port-grade material handling systems supporting efficient cargo movement.</p>
+                </div>
+
+                <div class="card glass-effect reveal" style="padding: 2.5rem; transition-delay: 0.5s;">
+                    <h3>Engineering Tools</h3>
+                    <p>Provision of corrosion-resistant fasteners and engineered fixing systems for harsh environments.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer id="footer">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-brand">
+                    <a href="../index.html" class="logo">SRI HARI</a>
+                    <p>Innovative material handling and port solutions for the global market.</p>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <p>Email: sivagovindasamymurugesan@gmail.com</p>
+                    <p>Phone: +91 8248895060</p>
+                </div>
+                <div class="social-links footer-social">
+                    <a href="tel:+918248895060" class="social phone">
+                        <span class="icon">📞</span> Call
+                    </a>
+                    <a href="https://wa.me/919361138743" class="social whatsapp">
+                        <span class="icon">💬</span> Whatsapp
+                    </a>
+                    <a href="mailto:sivagovindasamymurugesan@gmail.com" class="social mail">
+                        <span class="icon">✉️</span> Mail
+                    </a>
+                </div>
+            </div>
+            <p class="copyright">
+                &copy; 2026 Sri Hari Industrial and Port Solutions. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/successmeter.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/maritime-animations.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById("menu-toggle");
+            const menuClose = document.getElementById("menu-close");
+            const navbar = document.getElementById("navbar");
+            function openMenu() { navbar.classList.add("active"); menuToggle.classList.add("active"); document.body.style.overflow="hidden"; }
+            function closeMenu() { navbar.classList.remove("active"); menuToggle.classList.remove("active"); document.body.style.overflow=""; }
+            if (menuToggle) menuToggle.addEventListener("click", openMenu);
+            if (menuClose) menuClose.addEventListener("click", closeMenu);
+            document.querySelectorAll("#navbar ul a").forEach(l => l.addEventListener("click", closeMenu));
+        });
+    </script>
+</body>
+
+</html>

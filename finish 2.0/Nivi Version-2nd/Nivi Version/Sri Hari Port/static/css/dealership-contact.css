@@ -1,0 +1,26 @@
+@media(max-width:768px) {
+    #contact .container div[style*="flex:1 1"] {
+        flex: 1 1 100% !important;
+    }
+}
+
+#contact div[style*="flex:1 1"] {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#contact div[style*="flex:1 1"]:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: #00B4D8;
+    box-shadow: 0 0 5px rgba(0, 180, 216, 0.5);
+}
+
+button:hover {
+    background: #00B4D8 !important;
+    color: #03045E !important;
+}

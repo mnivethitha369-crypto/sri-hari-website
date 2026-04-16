@@ -1,0 +1,66 @@
+body {
+    font-family: 'Outfit', 'Montserrat', sans-serif;
+}
+
+/* ===============================
+   TYPOGRAPHY
+================================ */
+h1,
+h2,
+h3 {
+    font-weight: 700;
+}
+
+h2 {
+    font-size: 2.5em;
+    text-align: center;
+    color: var(--primary-color);
+    border-bottom: 3px solid var(--accent-color);
+    display: inline-block;
+    padding-bottom: 0.2em;
+    margin-bottom: 1em;
+}
+
+p {
+    margin-bottom: 1em;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ===============================
+   CONTAINER
+================================ */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Header moved to css/common.css */
+
+/* ===============================
+   FOOTER
+================================ */
+#footer {
+    background: var(--primary-color);
+    color: white;
+    padding: 1.5rem 0;
+    text-align: center;
+}
+
+.social-links {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+/* ===============================
+   RESPONSIVE (page-specific)
+   navbar/mobile behavior moved to css/common.css
+================================ */
+@media (max-width: 900px) {
+    /* page-specific responsive rules retained; menu toggle handled in common.css */
+}

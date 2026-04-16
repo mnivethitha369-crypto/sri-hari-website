@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us | Sri Hari Industrial and Port Solutions</title>
+<link rel="icon" href="{{ url_for('static', filename='assets/images/logo.png') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/successmeter.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/achievements.css') }}">
+</head>
+
+<body>
+    <header id="header">
+        <div class="container header-container">
+            <a href="/" class="logo">
+                <img src="{{ url_for('static', filename='assets/images/logo.png') }}" alt="Sri Hari Logo">
+                <span>SRI HARI</span>
+            </a>
+            <button id="menu-toggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <nav id="navbar">
+                <div class="nav-header">
+                    <a href="/" class="logo">
+                        <img src="{{ url_for('static', filename='assets/images/logo.png') }}" alt="Sri Hari Logo">
+                        <span>SRI HARI</span>
+                    </a>
+                    <button id="menu-close" aria-label="Close navigation"><span></span><span></span></button>
+                </div>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/pages/about-Us">About Us</a></li>
+                    <li><a href="/pages/services">Services</a></li>
+                    <li><a href="/pages/projects">Projects</a></li>
+                    <li><a href="/pages/achievements">Achievements</a></li>
+                    <li><a href="/pages/infrastructure">Infrastructure</a></li>
+                    <li><a href="/pages/dealership">Dealership</a></li>
+                    <li><a href="/pages/contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="contact" class="reveal" style="padding: 100px 0;">
+        <div class="container glass-effect content-card" style="padding: 4rem; text-align: center;">
+            <h2 style="color: var(--accent-color); font-size: 3rem; margin-bottom: 2rem;">Start Your Project</h2>
+            <p class="lead" style="margin-bottom: 2rem;">
+                Ready to discuss your next port solution? Contact our
+                expert team today.
+            </p>
+            <div class="contact-info reveal"
+                style="padding: 2rem; background: rgb(52, 116, 176); border-radius: 12px; display: inline-block; margin-bottom: 2rem;">
+                <p style="color: var(--accent-color);font-size: 1.5rem; font-weight: 700; color: var(--white-pearl); margin-bottom: 0.5rem;">+91
+                    8248895060</p>
+                <p style="font-size: 1.1rem; opacity: 0.8;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="24574d5245434b524d4a40455745495d49515651434157454a644349454d480a474b49">[email&#160;protected]</a></p>
+            </div>
+            <br>
+            <a href="/pages/contact-page" class="cta-button">Request a Consultation</a>
+        </div>
+    </section>
+
+    <footer id="footer" style="color: antiquewhite;">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-brand">
+                    <a href="../index.html" class="logo">SRI HARI</a>
+                    <p>Innovative material handling and port solutions for the global market.</p>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <p>Email: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="37445e41565058415e59535644565a4e5a424542505244565977505a565e5b1954585a">[email&#160;protected]</a></p>
+                    <p>Phone: +91 8248895060</p>
+                </div>
+                <div class="social-links footer-social">
+                    <a href="tel:+918248895060" class="social phone">
+                        <span class="icon">📞</span> Call
+                    </a>
+                    <a href="https://wa.me/919361138743" class="social whatsapp">
+                        <span class="icon">💬</span> Whatsapp
+                    </a>
+                    <a href="/cdn-cgi/l/email-protection#394a504f585e564f50575d584a585440544c4b4c5e5c4a5857795e54585055175a5654" class="social mail">
+                        <span class="icon">✉️</span> Mail
+                    </a>
+                </div>
+            </div>
+            <p class="copyright">
+                &copy; 2026 Sri Hari Industrial and Port Solutions. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+    <script src="{{ url_for('static', filename='js/successmeter.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/maritime-animations.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById("menu-toggle");
+            const menuClose = document.getElementById("menu-close");
+            const navbar = document.getElementById("navbar");
+            function openMenu() { navbar.classList.add("active"); menuToggle.classList.add("active"); document.body.style.overflow="hidden"; }
+            function closeMenu() { navbar.classList.remove("active"); menuToggle.classList.remove("active"); document.body.style.overflow=""; }
+            if (menuToggle) menuToggle.addEventListener("click", openMenu);
+            if (menuClose) menuClose.addEventListener("click", closeMenu);
+            document.querySelectorAll("#navbar ul a").forEach(l => l.addEventListener("click", closeMenu));
+        });
+    </script>
+</body>
+
+</html>

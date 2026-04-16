@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Portfolio | Sri Hari Port & Industrial Solutions</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/view-more.css') }}">
+</head>
+
+<body>
+
+    <header id="header">
+        <div class="container header-container">
+            <a href="/" class="logo">
+                <img src="{{ url_for('static', filename='assets/images/logo.png') }}" alt="Sri Hari Logo">
+                <span>SRI HARI</span>
+            </a>
+            <button id="menu-toggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <nav id="navbar">
+                <div class="nav-header">
+                    <a href="/" class="logo">
+                        <img src="{{ url_for('static', filename='assets/images/logo.png') }}" alt="Sri Hari Logo">
+                        <span>SRI HARI</span>
+                    </a>
+                    <button id="menu-close" aria-label="Close navigation"><span></span><span></span></button>
+                </div>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/pages/about-Us">About Us</a></li>
+                    <li><a href="/pages/services">Services</a></li>
+                    <li><a href="/pages/projects">Projects</a></li>
+                    <li><a href="/pages/achievements">Achievements</a></li>
+                    <li><a href="/pages/infrastructure">Infrastructure</a></li>
+                    <li><a href="/pages/dealership">Dealership</a></li>
+                    <li><a href="/pages/contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <section id="portfolio-header">
+        <div class="container">
+            <h1>Our Global Project Portfolio</h1>
+            <p style="color: black;">Sri Hari Industrial & Port Solutions has successfully delivered a range of port and marine operational
+                projects that support efficient cargo movement and terminal performance. Our project portfolio reflects
+                hands-on experience in live port environments, where safety, coordination, and operational continuity
+                are critical.
+
+                Each completed project demonstrates our ability to work within active ports, supporting marine
+                operations, terminal activities, and port infrastructure with precision and reliability.</p>
+        </div>
+    </section>
+
+    <section id="project-list" style="padding: 4rem 0;">
+        <div class="container">
+            <h2 style="margin-top: 0;">Completed Projects</h2>
+            <p>Our completed projects primarily span port operations, marine-side support, and terminal infrastructure
+                assistance. Executed across key port locations, including Tuticorin Harbour, these projects highlight
+                our commitment to operational excellence and dependable service delivery.
+
+                We focus on projects that directly support:
+
+                Vessel berthing and turnaround efficiency
+
+                Container and cargo terminal operations
+
+                Port yard and logistics coordination
+
+                Infrastructure support within operational port areas</p>
+            <hr style="border: 0; border-top: 1px solid #ddd; margin: 1.5rem 0;">
+
+            <div class="category-filter">
+                <button class="active" onclick="filterProjects('all')">All</button>
+                <button onclick="filterProjects('Port Services')">Port Services</button>
+                <button onclick="filterProjects('Marine Operations')">Marine Opertaions</button>
+                <button onclick="filterProjects('Infrastructure Support')">Infrastructure Support</button>
+            </div>
+
+            <div class="project-grid">
+
+                <div class="project-item" data-category="Port Services">
+                    <a href="https://indiashippingnews.com/wp-content/uploads/2024/08/Dakshin_Bharat_Gateway_Terminal_of_V.O._Chidambaranar_Port_Authority.jpg"
+                        class="open-lightbox">
+                        <img src="https://indiashippingnews.com/wp-content/uploads/2024/08/Dakshin_Bharat_Gateway_Terminal_of_V.O._Chidambaranar_Port_Authority.jpg"
+                            alt="Port Terminal Expansion">
+                    </a>
+                    <div class="project-item-text">
+                        <h3>Tuticorin Container Termnal Operations</h3>
+                    </div>
+                </div>
+
+                <div class="project-item" data-category="Port Services">
+                    <a href="https://www.maritimegateway.com/wp-content/uploads/2025/12/VOC-Port-image-for-Ourter-Harborr-news.jpg"
+                        class="open-lightbox">
+                        <img src="https://www.maritimegateway.com/wp-content/uploads/2025/12/VOC-Port-image-for-Ourter-Harborr-news.jpg"
+                            alt="Intermodal Rail Yard">
+                    </a>
+                    <div class="project-item-text">
+                        <h3>Container Yard Operations Support</h3>
+                    </div>
+                </div>
+
+                <div class="project-item" data-category="Port Services">
+                    <a href="https://static.toiimg.com/thumb/msid-118530669%2Cwidth-1280%2Cheight-720%2Cresizemode-72/118530669.jpg"
+                        class="open-lightbox">
+                        <img src="https://static.toiimg.com/thumb/msid-118530669%2Cwidth-1280%2Cheight-720%2Cresizemode-72/118530669.jpg"
+                            alt="Logistics Warehouse">
+                    </a>
+                    <div class="project-item-text">
+                        <h3>Cargo Handling Coordination-Tuticorin Port</h3>
+                        <p>2 Million Sq. Ft. Distribution Center, Completed 2024</p>
+                    </div>
+                </div>
+
+                <div class="project-item" data-category="Marine Operations">
+                    <a href="https://www.itln.in/h-upload/2025/11/12/88649-9865111120251919541img20251111wa0210.webp"
+                        class="open-lightbox">
+                        <img src="https://www.itln.in/h-upload/2025/11/12/88649-9865111120251919541img20251111wa0210.webp"
+                            alt="Container Berth Upgrade">
+                    </a>
+                    <div class="project-item-text">
+                        <h3>Berth Operation Support</h3>
+
+                    </div>
+                </div>
+
+                <div class="project-item" data-category="Marine Operations">
+                    <a href="https://upload.wikimedia.org/wikipedia/commons/f/f7/Dakshin_Bharat_Gateway_Terminal_of_V.O._Chidambaranar_Port_Authority.jpg"
+                        class="open-lightbox">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/f/f7/Dakshin_Bharat_Gateway_Terminal_of_V.O._Chidambaranar_Port_Authority.jpg"
+                            alt="Highway Overpass Bridge">
+                    </a>
+                    <div class="project-item-text">
+                        <h3>Marine Side Operational Assist</h3>
+                    </div>
+                </div>
+
+                <div class="project-item" data-category="Marine Operations">
+                    <a href="{{ url_for('static', filename='assets/images/1st.jpeg') }}"
+                        class="open-lightbox">
+                        <img src="{{ url_for('static', filename='assets/images/1st.jpeg') }}"
+                            alt="Bulk Storage Silo">
+                    </a>
+                    <div class="project-item-text">
+                        <h3>Vessel Turnaround Support Services</h3>
+                    </div>
+                </div>
+
+                <div class="project-item" data-category="Infrastructure Support">
+                    <a href="https://etimg.etb2bimg.com/thumb/msid-117905329%2Cwidth-1200%2Cheight-900%2Cresizemode-4/.jpg"
+                        class="open-lightbox">
+                        <img src="https://etimg.etb2bimg.com/thumb/msid-117905329%2Cwidth-1200%2Cheight-900%2Cresizemode-4/.jpg"
+                            alt="Dredging Project">
+                    </a>
+                    <div class="project-item-text">
+                        <h3>Port Infrastructure Operational Assistance</h3>
+                    </div>
+                </div>
+
+                <div class="project-item" data-category="Infrastructure Support">
+                    <a href="https://www.logisticsinsider.in/wp-content/uploads/2022/02/vo-chidambaranar-port-trust-sets-new-record-in-single-day-cargo-handling-shipping.jpg"
+                        class="open-lightbox">
+                        <img src="https://www.logisticsinsider.in/wp-content/uploads/2022/02/vo-chidambaranar-port-trust-sets-new-record-in-single-day-cargo-handling-shipping.jpg"
+                            alt="Port Road Network">
+                    </a>
+                    <div class="project-item-text">
+                        <h3>Internal Port Roads & Utility Services</h3>
+                    </div>
+                </div>
+
+                <div class="project-item" data-category="Infrastructure Support">
+                    <a href="https://upload.wikimedia.org/wikipedia/commons/f/f7/Dakshin_Bharat_Gateway_Terminal_of_V.O._Chidambaranar_Port_Authority.jpg"
+                        class="open-lightbox">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/f/f7/Dakshin_Bharat_Gateway_Terminal_of_V.O._Chidambaranar_Port_Authority.jpg"
+                            alt="Power Plant">
+                    </a>
+                    <div class="project-item-text">
+                        <h3>Port Yard & Facility Maintenance Support</h3>
+                    </div>
+                </div>
+
+
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <p style="font-style: italic; color: var(--primary-color);">Looking for a specific project type? Contact
+                    our engineering division.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <div id="temp-footer">
+        <p>&copy; 2024 Sri Hari Port & Industrial Solutions. | <a href="../index.html"
+                style="color: var(--accent-color);">Back to Home</a></p>
+    </div>
+    <div id="lightboxModal" class="lightbox-modal">
+        <span class="close-button">&times;</span>
+        <img class="modal-content" id="img01">
+    </div>
+
+
+    <script>
+
+        const lightboxModal = document.getElementById('lightboxModal');
+        const modalImg = document.getElementById('img01');
+        const closeButton = document.querySelector('.close-button');
+        const projectImageLinks = document.querySelectorAll('.open-lightbox');
+
+        projectImageLinks.forEach(link => {
+            link.addEventListener('click', function (event) {
+                event.preventDefault();
+                lightboxModal.classList.add('active');
+                modalImg.src = this.href;
+                modalImg.alt = this.querySelector('img').alt;
+            });
+        });
+
+        closeButton.addEventListener('click', function () {
+            lightboxModal.classList.remove('active');
+        });
+
+        lightboxModal.addEventListener('click', function (event) {
+            if (event.target === lightboxModal) {
+                lightboxModal.classList.remove('active');
+            }
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === "Escape" && lightboxModal.classList.contains('active')) {
+                lightboxModal.classList.remove('active');
+            }
+        });
+
+
+        function filterProjects(category) {
+            const projects = document.querySelectorAll('.project-item');
+            const buttons = document.querySelectorAll('.category-filter button');
+
+            buttons.forEach(btn => btn.classList.remove('active'));
+            buttons.forEach(btn => {
+                if (btn.getAttribute('onclick') === `filterProjects('${category}')`) {
+                    btn.classList.add('active');
+                }
+            });
+
+            projects.forEach(project => {
+                const projectCategory = project.getAttribute('data-category');
+                if (category === 'all' || projectCategory === category) {
+                    project.style.display = 'block';
+                } else {
+                    project.style.display = 'none';
+                }
+            });
+        }
+    </script>
+    <script src="{{ url_for('static', filename='js/maritime-animations.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById("menu-toggle");
+            const menuClose = document.getElementById("menu-close");
+            const navbar = document.getElementById("navbar");
+            function openMenu() { navbar.classList.add("active"); menuToggle.classList.add("active"); document.body.style.overflow="hidden"; }
+            function closeMenu() { navbar.classList.remove("active"); menuToggle.classList.remove("active"); document.body.style.overflow=""; }
+            if (menuToggle) menuToggle.addEventListener("click", openMenu);
+            if (menuClose) menuClose.addEventListener("click", closeMenu);
+            document.querySelectorAll("#navbar ul a").forEach(l => l.addEventListener("click", closeMenu));
+        });
+    </script>
+</body>
+
+</html>

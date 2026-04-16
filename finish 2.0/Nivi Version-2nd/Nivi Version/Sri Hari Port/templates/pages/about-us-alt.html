@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Sri Hari Industrial & Port Solutions</title>
+    <!-- Font Awesome removed (using emoji/small SVG fallbacks) -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/about-us-alt.css') }}">
+ 
+
+    
+</head>
+
+<body>
+    <header id="header">
+        <div class="container header-container">
+            <a href="/" class="logo">
+                <img src="{{ url_for('static', filename='assets/images/logo.png') }}" alt="Sri Hari Logo">
+                <span>SRI HARI</span>
+            </a>
+            <button id="menu-toggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <nav id="navbar">
+                <div class="nav-header">
+                    <a href="/" class="logo">
+                        <img src="{{ url_for('static', filename='assets/images/logo.png') }}" alt="Sri Hari Logo">
+                        <span>SRI HARI</span>
+                    </a>
+                    <button id="menu-close" aria-label="Close navigation"><span></span><span></span></button>
+                </div>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/pages/about-Us">About Us</a></li>
+                    <li><a href="/pages/services">Services</a></li>
+                    <li><a href="/pages/projects">Projects</a></li>
+                    <li><a href="/pages/achievements">Achievements</a></li>
+                    <li><a href="/pages/infrastructure">Infrastructure</a></li>
+                    <li><a href="/pages/dealership">Dealership</a></li>
+                    <li><a href="/pages/contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="video-hero">
+        <video autoplay muted loop playsinline poster="{{ url_for('static', filename='assets/images/final-dashboard.jpeg') }}">
+    
+    <source src="{{ url_for('static', filename='assets/videos/ship-animation.mp4') }}" type="video/mp4">
+
+    Your browser does not support the video tag.
+
+       </video>
+        <div id="video-overlay">
+            <h1 style="color: var(--accent-color);">ABOUT US</h1>
+        </div>
+    </section>
+
+    <section id="about-content">
+        <div class="container">
+
+            <div class="intro-statement">
+                <h2>A Legacy of Infrastructure Excellence</h2>
+                <p>
+                    Sri Hari Industrial and Port Solutions is a port-focused solutions provider supporting marine and
+                    terminal operations that enable global trade. Our expertise lies in delivering dependable port
+                    infrastructure support, operational services, and integrated solutions across active port
+                    environments.
+                </p>
+                <blockquote>
+                    "Building the infrastructure that connects continents—from deep-water berths to vast distribution
+                    networks. <br> Our work is the foundation for global logistics."
+                </blockquote>
+            </div>
+
+            <hr>
+
+            <h2 style="text-align: center; margin-top: 3rem;">Our Core Specializations</h2>
+            <p style="text-align: center; max-width: 800px; margin: 1.5rem auto 3rem auto; font-size: 1.1em;">
+                We leverage decades of integrated experience to execute complex projects that demand precision,
+                durability, and deep knowledge of harsh marine and heavy-duty industrial environments.
+            </p>
+
+            <div class="specialization-grid">
+
+                <div class="specialization-card marine-card">
+                    <h3>Port and Marine Solutions ⚓</h3>
+                    <p>
+                        Sri Hari Industrial & Port Solutions specializes in supporting critical port and marine
+                        infrastructure that operates under challenging coastal conditions. Our expertise is shaped by
+                        practical experience within live port environments, where safety, durability, and operational
+                        continuity are essential.
+                    </p>
+                    <ul class="card-list">
+                        <li>Deep-water berths and jetty infrastructure</li>
+                        <li>Container terminal operational support</li>
+                        <li>Dredging coordination and land reclamation</li>
+                        <li>Structural repair & rehabilitation of port assets</li>
+                        <li>Coastal protection and shoreline stabilization</li>
+                    </ul>
+                </div>
+
+                <div class="specialization-card industrial-card">
+                    <h3>Port-Linked Logistics & Support Infrastructure 🏗️</h3>
+                    <p>
+                        In addition to marine-side expertise, we support port-linked logistics and operational
+                        infrastructure that enables efficient cargo flow and terminal connectivity. Our focus remains on
+                        facilities that directly support port operations and maritime trade.
+                    </p>
+                    <ul class="card-list">
+                        <li>Port-connected logistics yards and terminals</li>
+                        <li>Heavy-duty internal port roads and paving</li>
+                        <li>Cargo handling and bulk material facilities</li>
+                        <li>Port-side warehousing and distribution support</li>
+                        <li>Modular and operational support structures</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mission-highlight">
+                <h3>Our Mission</h3>
+                <p>Our mission is to deliver reliable solutions that support safe and efficient port and marine
+                    operations. We are committed to operational excellence, safety, and long-term partnerships within
+                    the maritime sector.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <div id="temp-footer">
+        <p>&copy; 2026 Sri Hari Industrial and Port Solutions. | <a href="#" style="color: var(--accent-color);">Privacy
+                Policy</a></p>
+    </div>
+    <script src="{{ url_for('static', filename='js/maritime-animations.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById("menu-toggle");
+            const menuClose = document.getElementById("menu-close");
+            const navbar = document.getElementById("navbar");
+            function openMenu() { navbar.classList.add("active"); menuToggle.classList.add("active"); document.body.style.overflow="hidden"; }
+            function closeMenu() { navbar.classList.remove("active"); menuToggle.classList.remove("active"); document.body.style.overflow=""; }
+            if (menuToggle) menuToggle.addEventListener("click", openMenu);
+            if (menuClose) menuClose.addEventListener("click", closeMenu);
+            document.querySelectorAll("#navbar ul a").forEach(l => l.addEventListener("click", closeMenu));
+        });
+    </script>
+</body>
+
+</html>

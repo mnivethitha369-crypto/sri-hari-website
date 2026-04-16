@@ -1,0 +1,92 @@
+<!-- Contact Section -->
+<section id="contact" style="background:#90e0ef; padding:5rem 0; text-align:center;">
+    <div class="container" style="max-width:1200px; margin:0 auto; padding:0 1rem;">
+        <h2
+            style="font-size:2.5rem; color:#03045E; border-bottom:3px solid #FDCB6E; display:inline-block; padding-bottom:0.3rem; margin-bottom:1rem;">
+            Partner with Sri Hari Industrial and Port Solutions
+            <a href="../index.html" style="color: #03045E;"><br>
+                <p style="font-size:1rem;">← Back to Home</p>
+            </a>
+        </h2>
+        <p style="color:#333; max-width:700px; margin:0.5rem auto 3rem;">
+            Connect directly with our dedicated team to discuss how our specialized port and industrial solutions can
+            accelerate your next project.
+        </p>
+
+        <!-- Contact Info Cards -->
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:2rem; margin-bottom:3rem;">
+
+            <!-- Proprietor Info -->
+            <div
+                style="flex:1 1 300px; background:#fff; border-radius:10px; padding:2rem; box-shadow:0 6px 20px rgba(3,4,94,0.1); border-left:5px solid #FDCB6E; transition:all 0.3s ease;">
+                <h3
+                    style="color:#03045E; font-size:1.6rem; margin-bottom:1rem; border-bottom:2px dashed rgba(0,180,216,0.3); padding-bottom:0.5rem;">
+                    📞 Contact the Proprietor
+                </h3>
+                <p style="font-weight:600; color:#03045E; margin-bottom:1rem;">Prop: D. Raju</p>
+                <ul style="list-style:none; padding:0; margin-bottom:1rem;">
+                    <li style="margin-bottom:0.7rem;"><a href="tel:8903134106"
+                            style="text-decoration:none; color:#333;">📞 89031 34106</a></li>
+                    <li><a href="tel:9673335303" style="text-decoration:none; color:#333;">📞 96733 35303</a></li>
+                </ul>
+                <p style="margin-top:1rem;">✉ Email: <a href="mailto:info@srihariports.com"
+                        style="color:#00B4D8;">info@srihariports.com</a></p>
+            </div>
+
+            <!-- Corporate Office Info -->
+            <div
+                style="flex:1 1 300px; background:#fff; border-radius:10px; padding:2rem; box-shadow:0 6px 20px rgba(3,4,94,0.1); border-left:5px solid #FDCB6E; transition:all 0.3s ease;">
+                <h3
+                    style="color:#03045E; font-size:1.6rem; margin-bottom:1rem; border-bottom:2px dashed rgba(0,180,216,0.3); padding-bottom:0.5rem;">
+                    📍 Corporate Office
+                </h3>
+                <address style="font-style:normal; color:#333; line-height:1.5;">
+                    Sri Hari Industrial and Port Solutions<br>
+                    Rs.No. 217/2, New Rs.No 217/2B, Plot No. 69.45/1,<br>
+                    Co-Operative Nagar, Kottai, Sakkottai,<br>
+                    Kumbakonam, Thanjavur Dist,<br>
+                    Tamilnadu - 612 401
+                </address>
+                <a href="https://www.google.com/maps/search/Kottai,+Sakkottai,+Kumbakonam,+Thanjavur+Dist,+Tamilnadu+-+612+401"
+                    target="_blank"
+                    style="display:inline-block; margin-top:1rem; padding:0.8rem 2rem; background:#00B4D8; color:#03045E; border-radius:5px; font-weight:bold; text-decoration:none;">
+                    View on Map
+                </a>
+            </div>
+
+        </div>
+
+
+        <div
+            style="max-width:700px; margin:0 auto; background:#fff; padding:2.5rem; border-radius:8px; box-shadow:0 4px 10px rgba(0,0,0,0.05);">
+            <h3 style="color:#03045E; font-size:2rem; margin-bottom:1.5rem;">Send Us a Project Inquiry</h3>
+            <iframe
+                src="https://docs.google.com/forms/d/e/1FAIpQLSeln1COJrpYom4IwipzWLSDZlPPOrxz5_daxchGYiKuSJTt7g/viewform?embedded=true"
+                width="700" height="520" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+        </div>
+
+    </div>
+</section>
+
+<script>
+    function submitForm(event) {
+        event.preventDefault();
+        const form = event.target;
+        fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form)
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.result === "success") {
+                    document.getElementById("success-msg").style.display = "block";
+                    form.reset();
+                } else {
+                    alert("Error sending message. Please try again.");
+                }
+            })
+            .catch(error => alert("Error: " + error));
+    }
+</script>
+
+<link rel="stylesheet" href="../css/dealership-contact.css">

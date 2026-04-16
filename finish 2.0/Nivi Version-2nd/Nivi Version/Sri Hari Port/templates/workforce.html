@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Workforce Dashboard – Sri Hari</title>
+    <link rel="icon" href="/static/assets/images/logo.jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <style>
+        :root{--bg:#f0f2f8;--card:#ffffff;--navy:#0A2647;--teal:#17a98e;--blue:#3b82f6;--gold:#f59e0b;--red:#ef4444;--green:#22c55e;--muted:#6b7280;--border:#e5e7eb;--text:#111827;--shadow:0 2px 14px rgba(0,0,0,0.07);--radius:14px;}
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+        .topbar{background:var(--navy);padding:0 2rem;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,0.2);}
+        .topbar-left{display:flex;align-items:center;gap:0.7rem;}
+        .topbar-left img{width:34px;height:34px;border-radius:50%;border:2px solid #D4AF37;}
+        .topbar-left .brand{color:#fff;font-weight:800;font-size:0.9rem;letter-spacing:1.5px;}
+        .topbar-center{color:#D4AF37;font-weight:700;font-size:0.95rem;}
+        .back-btn{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#fff;padding:0.35rem 0.9rem;border-radius:50px;text-decoration:none;font-size:0.78rem;font-weight:600;transition:0.2s;}
+        .back-btn:hover{background:#D4AF37;color:var(--navy);}
+        .dash-nav{background:#fff;border-bottom:1px solid var(--border);padding:0 2rem;display:flex;}
+        .dash-nav a{display:inline-block;padding:0.65rem 1.1rem;font-size:0.8rem;font-weight:600;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap;transition:0.2s;}
+        .dash-nav a:hover{color:var(--text);}
+        .dash-nav a.active{color:var(--navy);border-bottom-color:#22c55e;}
+        .dash-main{max-width:1380px;margin:0 auto;padding:1.5rem;}
+        .page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;}
+        .page-header h1{font-size:1.3rem;font-weight:800;color:var(--navy);}
+        .page-header h1 span{color:var(--muted);font-weight:400;font-size:1rem;}
+        .live-pill{display:flex;align-items:center;gap:0.4rem;font-size:0.75rem;color:var(--green);font-weight:600;background:#dcfce7;padding:0.3rem 0.8rem;border-radius:50px;}
+        .live-dot{width:7px;height:7px;background:var(--green);border-radius:50%;animation:blink 1.4s infinite;display:inline-block;}
+        @keyframes blink{0%,100%{opacity:1;}50%{opacity:0.2;}}
+        .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.25rem;}
+        .kpi-card{background:var(--card);border-radius:var(--radius);padding:1.2rem 1.4rem;box-shadow:var(--shadow);border:1px solid var(--border);border-top:3px solid var(--c,#e5e7eb);}
+        .kpi-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.5rem;}
+        .kpi-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;background:var(--ci,#f3f4f6);}
+        .kpi-badge{display:inline-flex;align-items:center;gap:0.2rem;font-size:0.7rem;font-weight:700;padding:0.18rem 0.5rem;border-radius:50px;}
+        .b-up{background:#dcfce7;color:#16a34a;} .b-down{background:#fee2e2;color:#dc2626;} .b-neu{background:#dbeafe;color:#2563eb;} .b-gold{background:#fef3c7;color:#b45309;} .b-red{background:#fee2e2;color:#dc2626;}
+        .kpi-label{font-size:0.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.7px;margin-bottom:0.25rem;}
+        .kpi-value{font-size:1.75rem;font-weight:800;color:var(--text);line-height:1.1;margin-bottom:0.2rem;}
+        .kpi-sub{font-size:0.7rem;color:var(--muted);}
+        .spark-wrap{height:36px;margin-top:0.6rem;}
+        .chart-row{display:grid;grid-template-columns:1.5fr 1fr;gap:1rem;margin-bottom:1.25rem;}
+        .chart-card{background:var(--card);border-radius:var(--radius);padding:1.2rem 1.4rem;box-shadow:var(--shadow);border:1px solid var(--border);}
+        .cc-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;}
+        .cc-title{font-size:0.88rem;font-weight:700;color:var(--text);}
+        .cc-tag{font-size:0.68rem;background:#f3f4f6;color:var(--muted);padding:0.2rem 0.6rem;border-radius:50px;font-weight:600;}
+        .chart-area{position:relative;}
+        .chart-area.h200{height:200px;}
+        .chart-area.h180{height:180px;}
+        .bottom-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+        .detail-row{display:flex;justify-content:space-between;align-items:center;padding:0.6rem 0;border-bottom:1px solid #f9fafb;font-size:0.82rem;}
+        .detail-row:last-child{border-bottom:none;}
+        .dr-label{color:var(--muted);} .dr-val{font-weight:700;color:var(--text);}
+        .prog{margin-bottom:0.85rem;} .prog:last-child{margin-bottom:0;}
+        .prog-head{display:flex;justify-content:space-between;font-size:0.77rem;margin-bottom:0.3rem;}
+        .prog-lbl{font-weight:600;color:var(--text);} .prog-pct{color:var(--muted);}
+        .prog-bg{background:#f3f4f6;border-radius:50px;height:7px;overflow:hidden;}
+        .prog-fill{height:100%;border-radius:50px;transition:width 1.2s ease;}
+        .ft{background:linear-gradient(90deg,#17a98e,#5eead4);}
+        .fb{background:linear-gradient(90deg,#3b82f6,#93c5fd);}
+        .fg{background:linear-gradient(90deg,#f59e0b,#fcd34d);}
+        .fv{background:linear-gradient(90deg,#22c55e,#86efac);}
+        .fr{background:linear-gradient(90deg,#ef4444,#fca5a5);}
+        /* Safety badge */
+        .sbadge{display:inline-flex;align-items:center;gap:0.3rem;font-size:0.75rem;font-weight:700;padding:0.25rem 0.7rem;border-radius:50px;}
+        .sbadge.good{background:#dcfce7;color:#16a34a;border:1px solid #bbf7d0;}
+        .sbadge.warn{background:#fee2e2;color:#dc2626;border:1px solid #fecaca;}
+        /* Stat mini cards inside chart card */
+        .stat-mini-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.75rem;margin-bottom:1rem;}
+        .stat-mini{background:#f9fafb;border-radius:10px;padding:0.75rem;text-align:center;border:1px solid var(--border);}
+        .stat-mini .sm-num{font-size:1.4rem;font-weight:800;color:var(--text);}
+        .stat-mini .sm-lbl{font-size:0.68rem;color:var(--muted);font-weight:600;margin-top:0.2rem;}
+        footer{text-align:center;padding:1.5rem;font-size:0.73rem;color:var(--muted);border-top:1px solid var(--border);margin-top:1.5rem;}
+        @media(max-width:960px){.kpi-row{grid-template-columns:1fr 1fr;}.chart-row{grid-template-columns:1fr;}.bottom-row{grid-template-columns:1fr;}}
+        @media(max-width:500px){.kpi-row{grid-template-columns:1fr;}.kpi-value{font-size:1.4rem;}}
+    </style>
+</head>
+<body>
+<div class="topbar">
+    <div class="topbar-left">
+        <img src="/static/assets/images/logo.jpeg" alt="Logo">
+        <span class="brand">SRI HARI</span>
+    </div>
+    <span class="topbar-center">Skilled Workforce Dashboard</span>
+    <a href="/" class="back-btn">← Home</a>
+</div>
+<div class="dash-nav">
+    <a href="/executive">📊 Executive</a>
+    <a href="/workforce" class="active">👷 Workforce</a>
+    <a href="/operations">⚙️ Operations</a>
+    <a href="/customer">🤝 Customer</a>
+</div>
+
+<div class="dash-main">
+    <div class="page-header">
+        <h1>Skilled Workforce Dashboard <span>— Workforce Analytics</span></h1>
+        <div class="live-pill"><span class="live-dot"></span> Live MySQL</div>
+    </div>
+
+    <!-- KPI CARDS -->
+    <div class="kpi-row">
+        <div class="kpi-card" style="--c:#22c55e">
+            <div class="kpi-top">
+                <div class="kpi-icon" style="--ci:#dcfce7">👥</div>
+                <span class="kpi-badge b-up">● Active</span>
+            </div>
+            <div class="kpi-label">Total Workers</div>
+            <div class="kpi-value">{{ employees }}</div>
+            <div class="kpi-sub">Workforce Headcount</div>
+            <div class="spark-wrap"><canvas id="s1"></canvas></div>
+        </div>
+        <div class="kpi-card" style="--c:#3b82f6">
+            <div class="kpi-top">
+                <div class="kpi-icon" style="--ci:#dbeafe">⏱️</div>
+                <span class="kpi-badge b-neu">▲ 8.4%</span>
+            </div>
+            <div class="kpi-label">Avg. Training Hours</div>
+            <div class="kpi-value">{{ hours }}</div>
+            <div class="kpi-sub">Total Hours Logged</div>
+            <div class="spark-wrap"><canvas id="s2"></canvas></div>
+        </div>
+        <div class="kpi-card" style="--c:#f59e0b">
+            <div class="kpi-top">
+                <div class="kpi-icon" style="--ci:#fef3c7">🛡️</div>
+                {% if safety|int >= 80 %}
+                <span class="kpi-badge b-up">✔ Good</span>
+                {% else %}
+                <span class="kpi-badge b-down">⚠ Review</span>
+                {% endif %}
+            </div>
+            <div class="kpi-label">Safety Score</div>
+            <div class="kpi-value">{{ safety }}</div>
+            <div class="kpi-sub">Last 30 Days Score</div>
+            <div class="spark-wrap"><canvas id="s3"></canvas></div>
+        </div>
+        <div class="kpi-card" style="--c:#ef4444">
+            <div class="kpi-top">
+                <div class="kpi-icon" style="--ci:#fee2e2">💼</div>
+                <span class="kpi-badge b-gold">+12.3%</span>
+            </div>
+            <div class="kpi-label">Labour Cost</div>
+            <div class="kpi-value">₹ {{ labour }}</div>
+            <div class="kpi-sub">Lakhs — Current Period</div>
+            <div class="spark-wrap"><canvas id="s4"></canvas></div>
+        </div>
+    </div>
+
+    <!-- CHART ROW -->
+    <div class="chart-row">
+        <div class="chart-card">
+            <div class="cc-header">
+                <span class="cc-title">Time Consumption by Month</span>
+                <span class="kpi-badge b-neu">Last 10 Months</span>
+            </div>
+            <div class="chart-area h200"><canvas id="timeChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <div class="cc-header">
+                <span class="cc-title">Worker Safety</span>
+                <span class="cc-tag">Last 30 Days</span>
+            </div>
+            <!-- Safety stats -->
+            <div class="stat-mini-grid">
+                <div class="stat-mini">
+                    <div class="sm-num" style="color:#f59e0b">3</div>
+                    <div class="sm-lbl">⚠ Minor</div>
+                </div>
+                <div class="stat-mini">
+                    <div class="sm-num" style="color:#ef4444">1</div>
+                    <div class="sm-lbl">🔴 Major</div>
+                </div>
+                <div class="stat-mini">
+                    <div class="sm-num" style="color:#22c55e">12</div>
+                    <div class="sm-lbl">✔ Resolved</div>
+                </div>
+            </div>
+            <div class="chart-area h180"><canvas id="safetyDonut"></canvas></div>
+        </div>
+    </div>
+
+    <!-- BOTTOM ROW -->
+    <div class="bottom-row">
+        <div class="chart-card">
+            <div class="cc-header">
+                <span class="cc-title">Workforce Summary</span>
+                <span class="cc-tag">Live Data</span>
+            </div>
+            <div class="detail-row"><span class="dr-label">Total Employees</span><span class="dr-val">{{ employees }}</span></div>
+            <div class="detail-row"><span class="dr-label">Training Hours</span><span class="dr-val">{{ hours }} hrs</span></div>
+            <div class="detail-row">
+                <span class="dr-label">Safety Score</span>
+                <span class="dr-val">
+                    {% if safety|int >= 80 %}
+                    <span class="sbadge good">{{ safety }}/100 ✔</span>
+                    {% else %}
+                    <span class="sbadge warn">{{ safety }}/100 ⚠</span>
+                    {% endif %}
+                </span>
+            </div>
+            <div class="detail-row"><span class="dr-label">Labour Cost</span><span class="dr-val">₹ {{ labour }} L</span></div>
+            <div class="detail-row"><span class="dr-label">Skill Utilization</span><span class="dr-val" style="color:#3b82f6">▲ High</span></div>
+            <div class="detail-row"><span class="dr-label">Status</span><span class="dr-val" style="color:#22c55e"><span class="live-dot" style="margin-right:4px;"></span>Live MySQL</span></div>
+        </div>
+        <div class="chart-card">
+            <div class="cc-header">
+                <span class="cc-title">Workforce KPI Targets</span>
+                <span class="cc-tag">vs Goals</span>
+            </div>
+            <div class="prog">
+                <div class="prog-head"><span class="prog-lbl">Safety Score (100 goal)</span><span class="prog-pct">{{ [safety|int,100]|min }}%</span></div>
+                <div class="prog-bg"><div class="prog-fill ft" style="width:{{ [safety|int,100]|min }}%"></div></div>
+            </div>
+            <div class="prog">
+                <div class="prog-head"><span class="prog-lbl">Training Hours (500 hr goal)</span><span class="prog-pct">{{ [((hours|float/500)*100)|round(0)|int,100]|min }}%</span></div>
+                <div class="prog-bg"><div class="prog-fill fb" style="width:{{ [((hours|float/500)*100)|round(0)|int,100]|min }}%"></div></div>
+            </div>
+            <div class="prog">
+                <div class="prog-head"><span class="prog-lbl">Workforce Strength (500 target)</span><span class="prog-pct">{{ [((employees|float/500)*100)|round(0)|int,100]|min }}%</span></div>
+                <div class="prog-bg"><div class="prog-fill fg" style="width:{{ [((employees|float/500)*100)|round(0)|int,100]|min }}%"></div></div>
+            </div>
+            <div class="prog">
+                <div class="prog-head"><span class="prog-lbl">Overtime Reduction Target</span><span class="prog-pct">65%</span></div>
+                <div class="prog-bg"><div class="prog-fill fv" style="width:65%"></div></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>&copy; 2026 Sri Hari Industrial and Port Solutions &nbsp;|&nbsp; Workforce Dashboard &nbsp;|&nbsp; Data served live from MySQL</footer>
+
+<script>
+const mkSpark=(id,color,data)=>new Chart(document.getElementById(id),{type:'line',data:{labels:data.map((_,i)=>i),datasets:[{data,borderColor:color,borderWidth:2,pointRadius:0,fill:true,backgroundColor:color+'25',tension:0.4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:false}}}});
+mkSpark('s1','#22c55e',[120,135,128,150,142,160,155,{{ employees }},{{ employees }},{{ employees }}]);
+mkSpark('s2','#3b82f6',[80,95,88,110,102,120,115,{{ hours }},{{ hours }},{{ hours }}]);
+mkSpark('s3','#f59e0b',[70,75,72,80,78,85,82,{{ safety }},{{ safety }},{{ safety }}]);
+mkSpark('s4','#ef4444',[2.5,3.0,2.8,3.5,3.2,4.0,3.8,{{ labour }},{{ labour }},{{ labour }}]);
+
+new Chart(document.getElementById('timeChart'),{
+    type:'bar',
+    data:{
+        labels:['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan'],
+        datasets:[
+            {label:'Productive',data:[2200,2400,2100,2600,2300,2800,2500,2900,2700,3000],backgroundColor:'#3b82f6cc',borderRadius:4},
+            {label:'Uniated',data:[300,350,280,400,320,450,380,420,390,440],backgroundColor:'#f59e0bcc',borderRadius:4},
+            {label:'Overtime',data:[150,200,130,250,180,280,220,260,240,300],backgroundColor:'#22c55ecc',borderRadius:4},
+            {type:'line',label:'Trend',data:[2650,2950,2510,3250,2800,3530,3100,3580,3330,3740],borderColor:'#0A2647',backgroundColor:'transparent',borderWidth:2,pointRadius:2,tension:0.4,yAxisID:'y'}
+        ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{boxWidth:10,font:{size:10}}}},scales:{x:{grid:{display:false},ticks:{font:{size:10}},stacked:true},y:{grid:{color:'#f3f4f6'},ticks:{font:{size:10}},stacked:true}}}
+});
+
+new Chart(document.getElementById('safetyDonut'),{
+    type:'doughnut',
+    data:{labels:['Safe Days','Minor Incidents','Major Incidents'],datasets:[{data:[{{ safety }},3,1],backgroundColor:['#22c55e','#f59e0b','#ef4444'],borderWidth:0,hoverOffset:4}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'68%',plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:10}}},tooltip:{callbacks:{label:ctx=>` ${ctx.label}: ${ctx.raw}`}}}}
+});
+</script>
+</body>
+</html>

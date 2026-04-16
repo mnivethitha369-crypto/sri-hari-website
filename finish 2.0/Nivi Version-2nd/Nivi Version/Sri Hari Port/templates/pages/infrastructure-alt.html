@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infrastructure & Strategic Supply | Sri Hari Industrial and Port Solutions</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/infrastructure-alt.css">
+    
+</head>
+
+<body>
+
+    <header id="header">
+        <div class="container header-container">
+            <a href="../index.html" class="logo"><img src="../assets/images/logo.jpeg" alt="Sri Hari logo" width="80" height="60">SRI HARI<br></a>
+            <h2 class="logosecondline">INDUSTRIAL & PORT SOLUTIONS</h2>
+            <nav id="navbar">
+<ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/pages/about-Us">About Us</a></li>
+    <li><a href="/pages/services">Services</a></li>
+    <li><a href="/pages/projects">Projects</a></li>
+    <li><a href="/pages/achievements">Achievements</a></li>
+    <li><a href="/pages/infrastructure">Infrastructure</a></li>
+    <li><a href="/pages/dealership">Dealership</a></li>
+    <li><a href="/pages/contact">Contact</a></li>
+</ul>
+            </nav>
+            <button class="menu-toggle" id="menu-toggle">☰</button>
+        </div>
+    </header>
+
+    <section id="hero-infra">
+        <h1>Infrastructure</h1>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>Port & Marine Infrastructure Support</h2>
+            <p style="color: black;">
+                Our infrastructure capabilities are engineered to support live port and terminal environments. We
+                deliver operationally aligned infrastructure support that enhances efficiency, safety, and long-term
+                reliability across marine and port-side facilities.
+            </p>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+
+            <img src="https://tideworks.com/wp-content/uploads/2023/11/Image2.jpg" class="full-width-image"
+                alt="Port equipment operations">
+
+            <h3>Equipment Rental & Operational Support</h3>
+            <p>
+                We support port operations through access to high-capacity lifting, handling, and operational equipment
+                suitable for marine and terminal environments. Our services reduce capital dependency while ensuring
+                operational continuity and safety compliance.
+            </p>
+
+            <div class="image-content-layout">
+                <div class="text-content">
+                    <h3>Ground Improvement & Port Site Preparation</h3>
+                    <p>
+                        We deliver ground improvement solutions for port back-up areas, terminal yards, and logistics
+                        zones. Our techniques enhance soil stability and load-bearing performance under continuous heavy
+                        operational movement and coastal conditions.
+                    </p>
+                </div>
+                <img src="https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/images/port-equipment/stage/sts-desk2_w1920.jpg"
+                    alt="Port ground preparation">
+            </div>
+
+            <div class="image-content-layout">
+                <img src="https://centerpoint.com/wp-content/uploads/2023/02/centerpoint-landing-leed-inthenews.png">
+                <div class="text-content">
+                    <h3>Pre-Engineered Buildings for Port Operations</h3>
+                    <p>
+                        Our PEB solutions support port warehousing, maintenance facilities, and terminal infrastructure.
+                        These structures are optimized for durability, speed of execution, and operational demands
+                        within marine environments.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>Official Dealerships & Strategic Supply</h2>
+
+            <div class="dealership-grid">
+                <div class="dealership-card">
+                    <h4>Marine Fender & Berthing Systems</h4>
+                    <p>Authorized supply of marine-grade fenders, bollards, and dock accessories designed for safe
+                        vessel berthing.</p>
+                </div>
+
+                <div class="dealership-card">
+                    <h4>Marine Construction Materials</h4>
+                    <p>Supply of corrosion-resistant coatings, specialty chemicals, and protective systems for coastal
+                        infrastructure.</p>
+                </div>
+
+                <div class="dealership-card">
+                    <h4>Heavy Equipment Spares & Support</h4>
+                    <p>Genuine spare parts and service coordination for port handling and construction equipment.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div id="temp-footer">
+        © 2026 Sri Hari Industrial AND Port Solutions
+    </div>
+
+    <script>
+      const menuToggle = document.getElementById("menu-toggle");
+      const navbar = document.getElementById("navbar");
+      if (menuToggle && navbar) {
+        menuToggle.addEventListener("click", () => navbar.classList.toggle("active"));
+        document.querySelectorAll("#navbar ul li a").forEach(link => link.addEventListener("click", () => { if (navbar.classList.contains("active")) navbar.classList.remove("active"); }));
+      }
+    </script>
+</body>
+
+</html>

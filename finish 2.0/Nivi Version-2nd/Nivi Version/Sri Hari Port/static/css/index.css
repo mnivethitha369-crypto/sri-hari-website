@@ -1,0 +1,223 @@
+/* --- Hero Section Redesign --- */
+#hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--primary-navy);
+}
+
+.video-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#background-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.5;
+}
+
+#hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    max-width: 800px;
+}
+
+#hero-content h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    color: var(--white-pearl);
+    margin-bottom: 1rem;
+    letter-spacing: -1px;
+    line-height: 1.1;
+}
+
+#hero-content p {
+    font-size: 1.25rem;
+    color: var(--sea-foam);
+    margin-bottom: 2rem;
+}
+
+/* Waves Styling */
+.waves-container {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 15vh;
+    min-height: 100px;
+    max-height: 150px;
+    z-index: 5;
+}
+
+.waves {
+    position: relative;
+    width: 100%;
+    height: 15vh;
+    margin-bottom: -7px;
+    /* Fix for safari gap */
+    min-height: 100px;
+    max-height: 150px;
+}
+
+.parallax>use {
+    animation: move-forever 25s cubic-bezier(.55, .5, .45, .5) infinite;
+}
+
+.parallax>use:nth-child(1) {
+    animation-delay: -2s;
+    animation-duration: 7s;
+}
+
+.parallax>use:nth-child(2) {
+    animation-delay: -3s;
+    animation-duration: 10s;
+}
+
+.parallax>use:nth-child(3) {
+    animation-delay: -4s;
+    animation-duration: 13s;
+}
+
+.parallax>use:nth-child(4) {
+    animation-delay: -5s;
+    animation-duration: 20s;
+}
+
+@keyframes move-forever {
+    0% {
+        transform: translate3d(-90px, 0, 0);
+    }
+
+    100% {
+        transform: translate3d(85px, 0, 0);
+    }
+}
+
+/* Content Sections */
+#HomeContent {
+    padding: 100px 0;
+    background: var(--background-light);
+}
+
+.content-card {
+    padding: 4rem;
+    text-align: center;
+}
+
+.content-card h2 {
+    color: var(--accent-color);
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Dashboard Grid */
+#Dashboard {
+    padding: 100px 0;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+}
+
+.dashimage img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
+
+.dashcontent {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.dashcontent>div {
+    padding: 1.5rem;
+    transition: var(--transition-smooth);
+}
+
+.dashcontent h3 {
+    color: var(--accent-color);
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+/* Footer Extras */
+.footer-brand h4 {
+    font-size: 1.5rem;
+    color: var(--white-pearl);
+}
+
+.copyright {
+    margin-top: 3rem;
+    font-size: 0.8rem;
+    opacity: 0.6;
+}
+
+.Brochures, .Dashboards {
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+.OurBrochures, .OurDashboards {
+    color: var(--accent-color);
+    font-size: clamp(1.6rem, 5vw, 2.5rem);
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.Brochures .btn-group, .Dashboards .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.download-btn, .Dashbutton {
+    display: inline-block;
+    padding: 12px 25px;
+    background-color: #00509e;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: 0.3s ease;
+    margin: 0.5rem;
+}
+
+.download-btn:hover, .Dashbutton:hover {
+    background-color: #ffc300;
+    color: black;
+    transform: translateY(-2px);
+}
+
+/* Mobile */
+@media (max-width: 860px) {
+    #hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashcontent {
+        grid-template-columns: 1fr;
+    }
+
+    .content-card {
+        padding: 2rem;
+    }
+}

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Projects | Sri Hari Industrial and Port Solutions</title>
+<link rel="icon" href="{{ url_for('static', filename='assets/images/logo.png') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/successmeter.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/achievements.css') }}">
+</head>
+
+<body>
+    <header id="header">
+        <div class="container header-container">
+            <a href="/" class="logo">
+                <img src="{{ url_for('static', filename='assets/images/logo.png') }}" alt="Sri Hari Logo">
+                <span>SRI HARI</span>
+            </a>
+            <button id="menu-toggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <nav id="navbar">
+                <div class="nav-header">
+                    <a href="/" class="logo">
+                        <img src="{{ url_for('static', filename='assets/images/logo.png') }}" alt="Sri Hari Logo">
+                        <span>SRI HARI</span>
+                    </a>
+                    <button id="menu-close" aria-label="Close navigation"><span></span><span></span></button>
+                </div>
+   <ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/pages/about-Us">About Us</a></li>
+    <li><a href="/pages/services">Services</a></li>
+    <li><a href="/pages/projects">Projects</a></li>
+    <li><a href="/pages/achievements">Achievements</a></li>
+    <li><a href="/pages/infrastructure">Infrastructure</a></li>
+    <li><a href="/pages/dealership">Dealership</a></li>
+    <li><a href="/pages/contact">Contact</a></li>
+</ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="projects" class="reveal">
+        <div class="container">
+            <h2 style="color: var(--accent-color); text-align: center; margin-bottom: 2rem; font-size: 3rem;">Recent
+                Projects</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 4rem;">Our recent projects at Tuticorin
+                Harbour reflect our hands-on involvement in port-side operations and
+                marine infrastructure support.</p>
+
+            <style>
+                .project-grid {
+                    display: grid;
+                    grid-template-columns: repeat(2, 1fr);
+                    gap: 2rem;
+                }
+                .project-item {
+                    display: flex;
+                    flex-direction: column;
+                    overflow: hidden;
+                    border-radius: 12px;
+                }
+                .project-img-wrapper {
+                    width: 100%;
+                    height: 260px;
+                    overflow: hidden;
+                    flex-shrink: 0;
+                }
+                .project-img-wrapper img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    display: block;
+                    transition: transform 0.4s ease;
+                }
+                .project-item:hover .project-img-wrapper img {
+                    transform: scale(1.05);
+                }
+                .project-item-text {
+                    padding: 1.5rem;
+                    flex: 1;
+                }
+                @media (max-width: 768px) {
+                    .project-grid {
+                        grid-template-columns: 1fr;
+                    }
+                }
+            </style>
+
+            <div class="project-grid">
+                <div class="project-item glass-effect reveal">
+                    <div class="project-img-wrapper">
+                        <img src="https://i0.wp.com/dredgewire.com/wp-content/uploads/2024/09/Tuticorin-International-Container-Terminal.jpg?fit=840%2C507&ssl=1"
+                            alt="Project 1" />
+                    </div>
+                    <div class="project-item-text">
+                        <h3 style="color: blue;">Tuticorin Container Terminal Operations</h3>
+                        <p style="color: var(--text-color);">Operational support services for container handling and terminal activities at Tuticorin Harbour.</p>
+                    </div>
+                </div>
+                <div class="project-item glass-effect reveal">
+                    <div class="project-img-wrapper">
+                        <img src="https://www.itln.in/h-upload/2025/11/12/88649-9865111120251919541img20251111wa0210.webp"
+                            alt="Project 2" />
+                    </div>
+                    <div class="project-item-text">
+                        <h3 style="color: blue;">Berth Operations Support</h3>
+                        <p style="color: var(--text-color);">Marine-side operational assistance for berth activities at Tuticorin Harbour.</p>
+                    </div>
+                </div>
+                <div class="project-item glass-effect reveal">
+                    <div class="project-img-wrapper">
+                        <img src="https://static.toiimg.com/thumb/msid-118530669%2Cwidth-1280%2Cheight-720%2Cresizemode-72/118530669.jpg"
+                            alt="Project 3" />
+                    </div>
+                    <div class="project-item-text">
+                        <h3 style="color: blue;">Cargo Handling & Yard Coordination</h3>
+                        <p style="color: var(--text-color);">Support services for cargo handling and yard coordination within Tuticorin Harbour.</p>
+                    </div>
+                </div>
+                <div class="project-item glass-effect reveal">
+                    <div class="project-img-wrapper">
+                        <img src="https://etimg.etb2bimg.com/thumb/msid-117905329%2Cwidth-1200%2Cheight-900%2Cresizemode-4/.jpg"
+                            alt="Project 4" />
+                    </div>
+                    <div class="project-item-text">
+                        <h3 style="color: blue;">Infrastructure Assistance</h3>
+                        <p style="color: var(--text-color);">Operational-level support services for terminal and marine operations continuity.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 4rem">
+                <a href="view-more" class="cta-button">View More</a>
+            </div>
+        </div>
+    </section>
+
+    <footer id="footer" style="color:antiquewhite">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-brand">
+                    <a href="../index.html" class="logo">SRI HARI</a>
+                    <p>Innovative material handling and port solutions for the global market.</p>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <p>Email: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="93e0fae5f2f4fce5fafdf7f2e0f2feeafee6e1e6f4f6e0f2fdd3f4fef2faffbdf0fcfe">[email&#160;protected]</a></p>
+                    <p>Phone: +91 8248895060</p>
+                </div>
+                <div class="social-links footer-social">
+                    <a href="tel:+918248895060" class="social phone">
+                        <span class="icon">📞</span> Call
+                    </a>
+                    <a href="https://wa.me/919361138743" class="social whatsapp">
+                        <span class="icon">💬</span> Whatsapp
+                    </a>
+                    <a href="/cdn-cgi/l/email-protection#93e0fae5f2f4fce5fafdf7f2e0f2feeafee6e1e6f4f6e0f2fdd3f4fef2faffbdf0fcfe" class="social mail">
+                        <span class="icon">✉️</span> Mail
+                    </a>
+                </div>
+            </div>
+            <p class="copyright">
+                &copy; 2026 Sri Hari Industrial and Port Solutions. All Rights Reserved.
+            </p>
+        </div>
+        
+    <script src="{{ url_for('static', filename='js/successmeter.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/maritime-animations.js') }}"></script>
+
+    <script>
+        // Reveal on scroll
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+        reveals.forEach(el => observer.observe(el));
+
+        // Mobile menu toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById("menu-toggle");
+            const menuClose = document.getElementById("menu-close");
+            const navbar = document.getElementById("navbar");
+            function openMenu() { navbar.classList.add("active"); menuToggle.classList.add("active"); document.body.style.overflow="hidden"; }
+            function closeMenu() { navbar.classList.remove("active"); menuToggle.classList.remove("active"); document.body.style.overflow=""; }
+            if (menuToggle) menuToggle.addEventListener("click", openMenu);
+            if (menuClose) menuClose.addEventListener("click", closeMenu);
+            document.querySelectorAll("#navbar ul a").forEach(l => l.addEventListener("click", closeMenu));
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<section class="form-section">
+  <div class="form-wrapper">
+
+    <div class="form-card">
+      <h3>Send Us a Project Inquiry</h3>
+
+      <iframe
+        src="https://docs.google.com/forms/d/e/1FAIpQLSeln1COJrpYom4IwipzWLSDZlPPOrxz5_daxchGYiKuSJTt7g/viewform?embedded=true"
+        loading="lazy">
+        Loading…
+      </iframe>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-center">
+      <a href="contact" class="cta-button">
+        ← Back To Contact Page
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<style>
+:root {
+  --primary-color: #001f54;
+  --secondary-color: #00509e;
+  --accent-color: #ffc300;
+  --text-color: #1a1a1a;
+  --background-light: #c2e6f5;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Page Background */
+body {
+  background: var(--background-light);
+}
+
+/* Section */
+.form-section {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+/* Wrapper */
+.form-wrapper {
+  width: 100%;
+  max-width: 900px;
+}
+
+/* Card */
+.form-card {
+  background: #ffffff;
+  padding: 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  margin-bottom: 30px;
+}
+
+/* Heading */
+.form-card h3 {
+  text-align: center;
+  color: #03045E;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Google Form */
+iframe {
+  width: 100%;
+  height: 550px;
+  border: none;
+  border-radius: 10px;
+}
+
+/* CTA Center */
+.cta-center {
+  display: flex;
+  justify-content: center;
+}
+
+/* CTA Button */
+.cta-button {
+  background: var(--secondary-color);
+  color: #ffffff;
+  padding: 0.9rem 2.2rem;
+  font-size: 1rem;
+  text-transform: uppercase;
+  font-weight: 600;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.cta-button:hover {
+  background: var(--accent-color);
+  color: #000;
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  iframe {
+    height: 650px;
+  }
+
+  .form-card {
+    padding: 1.8rem;
+  }
+}
+
+</style>
